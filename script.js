@@ -1,0 +1,24 @@
+const myLibrary = [];
+
+function Book(title, author, pageNumbers,isRead){
+    this.title = title,
+    this.bookId = crypto.randomUUID(),
+    this.author = author,
+    this.pageNumbers = pageNumbers,
+    this.isRead = isRead
+}
+
+let book_title
+let book_author
+let pageNumbers
+let isRead
+
+function addBookToLibrary(book_title,book_author,pageNumbers,isRead){
+    const newBook = new Book(book_title,book_author,pageNumbers,isRead);
+    myLibrary.push(newBook);
+}
+
+addBookToLibrary("Run Chris Run!", 'John Jones', 300, 'No');
+
+addBookToLibrary("Why So Serious", 'The Joker', 20, 'NHAHA');
+
