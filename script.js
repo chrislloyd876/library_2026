@@ -52,8 +52,3 @@ function showBooks(myLibrary){
         libraryDisplay.appendChild(bookCard);
     }
 }
-
-const bookBtn = document.createElement('button');
-bookBtn.setAttribute('class','book-button');
-bookBtn.textContent = "NEW BOOK";
-libraryDisplay.appendChild(bookBtn);

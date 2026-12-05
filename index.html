@@ -11,7 +11,36 @@
 <body>
 
     <div class="book-display"> 
+        <button class="book-button" command="show-modal" commandfor="my-dialog">New Book</button>
     </div>
+
+    <button command="show-modal" commandfor="my-dialog">Open dialog</button>
+
+    <dialog id="my-dialog">
+      <form action="">
+        <div class="form-group">
+            <label for="book-title">Title:</label>
+            <input type="text" name="title" id="book-title" autofocus>
+        </div>
+        <div class="form-group">
+            <label for="author">Author:</label>
+            <input type="text" name="author" id="author">
+        </div>
+        <div class="form-group">
+            <label for="pages">Pages:</label>
+            <input type="number" name='pages' id="pages">
+        </div>
+        <div class="form-group">
+            <label for="read">Read:</label>
+            <input type="text">
+        </div>
+        <div class="form-group">
+            <label for=""></label>
+            <input type="text">
+        </div>
+      </form>
+      <button commandfor="my-dialog" command="close">Close</button>
+    </dialog>
     <h1>Hello World</h1>
 
     <!-- This is just to test out the lorem shortcut. Remember, the browser doesn't read these! -->
