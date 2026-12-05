@@ -26,24 +26,29 @@ addBookToLibrary("The Pelican Brief", 'John Grisham', 428, 'Yes');
 
 function showBooks(myLibrary){
     for (const book of myLibrary) {
+        const bookCard = document.createElement('div');
+        bookCard.setAttribute('class','card');
+
         const titleDisplay = document.createElement('p');
         titleDisplay.textContent = `Title: ${book.title}`;
-        libraryDisplay.append(titleDisplay);
+        bookCard.append(titleDisplay);
         
         const idDisplay = document.createElement('p');
         idDisplay.textContent = `ID: ${book.bookId}`;
-        libraryDisplay.append(idDisplay);
+        bookCard.append(idDisplay);
         
         const authorDisplay = document.createElement('p');
         authorDisplay.textContent = `Author: ${book.author}`;
-        libraryDisplay.append(authorDisplay);
+        bookCard.append(authorDisplay);
         
         const pages = document.createElement('p');
         pages.textContent = `Pages: ${book.pageNumbers}`;
-        libraryDisplay.append(pages);
-        
+        bookCard.append(pages);
+
         const isReadDisplay = document.createElement('p');
         isReadDisplay.textContent = `Have I read?: ${book.isRead}`;
-        libraryDisplay.append(isReadDisplay);
+        bookCard.append(isReadDisplay);
+
+        libraryDisplay.appendChild(bookCard);
     }
 }
