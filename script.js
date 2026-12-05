@@ -13,12 +13,37 @@ let book_author
 let pageNumbers
 let isRead
 
+const libraryDisplay = document.querySelector('.book-display');
+
 function addBookToLibrary(book_title,book_author,pageNumbers,isRead){
     const newBook = new Book(book_title,book_author,pageNumbers,isRead);
     myLibrary.push(newBook);
 }
 
 addBookToLibrary("Run Chris Run!", 'John Jones', 300, 'No');
+addBookToLibrary("Why So Serious?", 'The Joker', 20, 'NHAHA');
+addBookToLibrary("The Pelican Brief", 'John Grisham', 428, 'Yes');
 
-addBookToLibrary("Why So Serious", 'The Joker', 20, 'NHAHA');
-
+function showBooks(myLibrary){
+    for (const book of myLibrary) {
+        const titleDisplay = document.createElement('p');
+        titleDisplay.textContent = `Title: ${book.title}`;
+        libraryDisplay.append(titleDisplay);
+        
+        const idDisplay = document.createElement('p');
+        idDisplay.textContent = `ID: ${book.bookId}`;
+        libraryDisplay.append(idDisplay);
+        
+        const authorDisplay = document.createElement('p');
+        authorDisplay.textContent = `Author: ${book.author}`;
+        libraryDisplay.append(authorDisplay);
+        
+        const pages = document.createElement('p');
+        pages.textContent = `Pages: ${book.pageNumbers}`;
+        libraryDisplay.append(pages);
+        
+        const isReadDisplay = document.createElement('p');
+        isReadDisplay.textContent = `Have I read?: ${book.isRead}`;
+        libraryDisplay.append(isReadDisplay);
+    }
+}
