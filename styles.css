@@ -1,6 +1,7 @@
 .book-display{
     display: grid;
     grid-template-columns: repeat(3,1fr);
+    grid-template-rows: 3rem repeat(2,1fr);
     min-width: 50vw;
     height: 50vh;
     background-color: azure;
@@ -16,4 +17,8 @@
     box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
     transition: 0.3s;
     border-radius: 5px;
+}
+
+.book-button{
+    grid-column: 1 / span 3;
 }
