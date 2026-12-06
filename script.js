@@ -31,13 +31,16 @@ function showBooks(myLibrary){
 
         const bookCard = document.createElement('div');
         bookCard.setAttribute('class','card');
-
+        
         const titleDisplay = document.createElement('p');
         titleDisplay.textContent = `Title: ${book.title}`;
         bookCard.append(titleDisplay);
         
         const idDisplay = document.createElement('p');
-        idDisplay.textContent = `ID: ${book.bookId}`;
+        idDisplay.textContent = `${book.bookId}`;
+        idDisplay.setAttribute('data-id', idDisplay.textContent);
+        idDisplay.setAttribute('class', 'data-id');
+
         bookCard.append(idDisplay);
         
         const authorDisplay = document.createElement('p');
@@ -52,9 +55,24 @@ function showBooks(myLibrary){
         isReadDisplay.textContent = `Have I read?: ${book.isRead}`;
         bookCard.append(isReadDisplay);
 
+        const deleteButton = document.createElement('button');
+        deleteButton.setAttribute('class','delete');
+        deleteButton.textContent = "Delete";
+        bookCard.appendChild(deleteButton);
+
         libraryDisplay.appendChild(bookCard);
     }
 }
+
+
+
+showBooks(myLibrary);
+
+
+
+deleteButton.addEventListener('click',(event) => {
+
+});
 
 
 const form = document.querySelector('form');
