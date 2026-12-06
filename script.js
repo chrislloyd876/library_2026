@@ -25,8 +25,9 @@ addBookToLibrary("Why So Serious?", 'The Joker', 20, 'NHAHA');
 addBookToLibrary("The Pelican Brief", 'John Grisham', 428, 'Yes');
 
 function showBooks(myLibrary){
-    
+    libraryDisplay.textContent = " ";
     for (const book of myLibrary) {
+        
 
         const bookCard = document.createElement('div');
         bookCard.setAttribute('class','card');
