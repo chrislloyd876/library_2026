@@ -25,7 +25,9 @@ addBookToLibrary("Why So Serious?", 'The Joker', 20, 'NHAHA');
 addBookToLibrary("The Pelican Brief", 'John Grisham', 428, 'Yes');
 
 function showBooks(myLibrary){
+    
     for (const book of myLibrary) {
+
         const bookCard = document.createElement('div');
         bookCard.setAttribute('class','card');
 
@@ -52,3 +54,19 @@ function showBooks(myLibrary){
         libraryDisplay.appendChild(bookCard);
     }
 }
+
+
+const form = document.querySelector('form');
+
+form.addEventListener('submit',(event) =>{
+    event.preventDefault();
+
+    const data = new FormData(form);
+    const new_title = data.get('title');
+    const new_author = data.get('author');
+    const new_pages = data.get('pages');
+    const new_read = data.get('is-read');
+    addBookToLibrary(new_title, new_author, new_pages, new_read);
+
+    
+});
