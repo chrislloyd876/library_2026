@@ -8,10 +8,17 @@ function Book(title, author, pageNumbers,isRead){
     this.isRead = isRead
 }
 
+
+Book.prototype.toggleRead = function(){
+    
+}
+
 let book_title
 let book_author
 let pageNumbers
 let isRead
+
+const newBook = new Book(book_title,book_author,pageNumbers,isRead);
 
 const libraryDisplay = document.querySelector('.book-display');
 
@@ -39,11 +46,13 @@ function createCard(newBook){
     bookCard.append(pages);
 
     const isReadDisplay = document.createElement('p');
-    isReadDisplay.textContent = `Have I read?: ${newBook.isRead}`;
+    isReadDisplay.textContent = `${newBook.isRead}`;
     bookCard.append(isReadDisplay);
     
     const deleteButton = createDeleteButton();
+    const toggleButton = createToggleButton();
 
+    bookCard.appendChild(toggleButton);
     bookCard.appendChild(deleteButton);
     libraryDisplay.appendChild(bookCard);
 }
@@ -66,6 +75,17 @@ function createDeleteButton(){
     });
 
     return deleteButton;
+}
+
+function createToggleButton(){
+    const toggleBtn = document.createElement('button');
+    toggleBtn.setAttribute('class','toggle');
+    toggleBtn.setAttribute('type', 'toggle');
+    toggleBtn.textContent = "Read";
+
+
+    
+    return toggleBtn;
 }
 
 function addBookToLibrary(book_title,book_author,pageNumbers,isRead){
