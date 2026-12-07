@@ -71,10 +71,17 @@ const deleteButtons = document.querySelectorAll('.delete');
 
 deleteButtons.forEach(deleteButton => {
     deleteButton.addEventListener('click', (event) => {
-
-            const book_id = deleteButton.parentElement.querySelector('.data-id');
-            console.log(book_id.dataset.id);
+    const card = deleteButton.parentElement;
+    const book_id = deleteButton.parentElement.querySelector('.data-id');
+    const foundBook = myLibrary.findIndex(book => book['bookId'] === book_id.dataset.id);
+        
+    if(foundBook !== -1){
+        myLibrary.splice(foundBook,1);
+    }
+    console.log(myLibrary);
+    card.remove();
     });
+
 });
 
 const form = document.querySelector('form');
