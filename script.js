@@ -23,9 +23,9 @@ let book_author
 let pageNumbers
 let isRead
 
-const newBook = new Book("The Pelican Brief", 'John Grisham', 428, 'Yes');
-
 const libraryDisplay = document.querySelector('.book-display');
+const form = document.querySelector('form');
+
 
 function createCard(newBook){
     const bookCard = document.createElement('div');
@@ -120,24 +120,6 @@ function showBooks(myLibrary){
         createCard(book);
     }
 }
-
-const deleteButtons = document.querySelectorAll('.delete');
-
-deleteButtons.forEach(deleteButton => {
-    deleteButton.addEventListener('click', (event) => {
-    const card = event.target.parentElement;
-    const book_id = event.target.parentElement.querySelector('.data-id');
-    const foundBook = myLibrary.findIndex(book => book['bookId'] === book_id.dataset.id);
-        
-    if(foundBook !== -1){
-        myLibrary.splice(foundBook,1);
-    }
-    card.remove();
-    });
-
-});
-
-const form = document.querySelector('form');
 
 form.addEventListener('submit',(event) =>{
     event.preventDefault();
