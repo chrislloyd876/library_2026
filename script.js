@@ -15,10 +15,7 @@ let isRead
 
 const libraryDisplay = document.querySelector('.book-display');
 
-function addBookToLibrary(book_title,book_author,pageNumbers,isRead){
-    const newBook = new Book(book_title,book_author,pageNumbers,isRead);
-    myLibrary.push(newBook);
-
+function createCard(newBook){
     const bookCard = document.createElement('div');
     bookCard.setAttribute('class','card');
         
@@ -45,6 +42,14 @@ function addBookToLibrary(book_title,book_author,pageNumbers,isRead){
     isReadDisplay.textContent = `Have I read?: ${newBook.isRead}`;
     bookCard.append(isReadDisplay);
     
+    const deleteButton = createDeleteButton();
+
+    bookCard.appendChild(deleteButton);
+    libraryDisplay.appendChild(bookCard);
+}
+
+function createDeleteButton(){
+    
     const deleteButton = document.createElement('button');
     deleteButton.setAttribute('class','delete');
     deleteButton.textContent = "Delete";
@@ -60,9 +65,15 @@ function addBookToLibrary(book_title,book_author,pageNumbers,isRead){
     card.remove();
     });
 
-    bookCard.appendChild(deleteButton);
+    return deleteButton;
+}
 
-    libraryDisplay.appendChild(bookCard);
+function addBookToLibrary(book_title,book_author,pageNumbers,isRead){
+    const newBook = new Book(book_title,book_author,pageNumbers,isRead);
+    
+    myLibrary.push(newBook);
+
+    createCard(newBook);
 }
 
 addBookToLibrary("Run Chris Run!", 'John Jones', 300, 'No');
@@ -72,45 +83,9 @@ addBookToLibrary("The Pelican Brief", 'John Grisham', 428, 'Yes');
 function showBooks(myLibrary){
     libraryDisplay.textContent = " ";
     for (const book of myLibrary) {
-
-        const bookCard = document.createElement('div');
-        bookCard.setAttribute('class','card');
-        
-        const titleDisplay = document.createElement('p');
-        titleDisplay.textContent = `Title: ${book.title}`;
-        bookCard.append(titleDisplay);
-        
-        const idDisplay = document.createElement('p');
-        idDisplay.textContent = `${book.bookId}`;
-        idDisplay.setAttribute('data-id', idDisplay.textContent);
-        idDisplay.setAttribute('class', 'data-id');
-
-        bookCard.append(idDisplay);
-        
-        const authorDisplay = document.createElement('p');
-        authorDisplay.textContent = `Author: ${book.author}`;
-        bookCard.append(authorDisplay);
-        
-        const pages = document.createElement('p');
-        pages.textContent = `Pages: ${book.pageNumbers}`;
-        bookCard.append(pages);
-
-        const isReadDisplay = document.createElement('p');
-        isReadDisplay.textContent = `Have I read?: ${book.isRead}`;
-        bookCard.append(isReadDisplay);
-        
-        const deleteButton = document.createElement('button');
-        deleteButton.setAttribute('class','delete');
-        deleteButton.textContent = "Delete";
-
-        bookCard.appendChild(deleteButton);
-
-        libraryDisplay.appendChild(bookCard);
+        createCard(book);
     }
-
 }
-
-showBooks(myLibrary);
 
 const deleteButtons = document.querySelectorAll('.delete');
 
@@ -140,3 +115,6 @@ form.addEventListener('submit',(event) =>{
     const new_read = data.get('is-read');
     addBookToLibrary(new_title, new_author, new_pages, new_read); 
 });
+
+
+showBooks(myLibrary);
