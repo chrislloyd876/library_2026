@@ -54,26 +54,28 @@ function showBooks(myLibrary){
         const isReadDisplay = document.createElement('p');
         isReadDisplay.textContent = `Have I read?: ${book.isRead}`;
         bookCard.append(isReadDisplay);
-
+        
         const deleteButton = document.createElement('button');
         deleteButton.setAttribute('class','delete');
         deleteButton.textContent = "Delete";
+
         bookCard.appendChild(deleteButton);
 
         libraryDisplay.appendChild(bookCard);
     }
 }
 
-
-
 showBooks(myLibrary);
 
+const deleteButtons = document.querySelectorAll('.delete');
 
+deleteButtons.forEach(deleteButton => {
+    deleteButton.addEventListener('click', (event) => {
 
-deleteButton.addEventListener('click',(event) => {
-
+            const book_id = deleteButton.parentElement.querySelector('.data-id');
+            console.log(book_id.dataset.id);
+    });
 });
-
 
 const form = document.querySelector('form');
 
