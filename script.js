@@ -10,7 +10,12 @@ function Book(title, author, pageNumbers,isRead){
 
 
 Book.prototype.toggleRead = function(){
-    
+    if(this.isRead.toLowerCase() == "yes"){
+        this.isRead = 'No';
+    }
+    else {
+        this.isRead = 'Yes';
+    }
 }
 
 let book_title
@@ -18,7 +23,7 @@ let book_author
 let pageNumbers
 let isRead
 
-const newBook = new Book(book_title,book_author,pageNumbers,isRead);
+const newBook = new Book("The Pelican Brief", 'John Grisham', 428, 'Yes');
 
 const libraryDisplay = document.querySelector('.book-display');
 
@@ -47,6 +52,7 @@ function createCard(newBook){
 
     const isReadDisplay = document.createElement('p');
     isReadDisplay.textContent = `${newBook.isRead}`;
+    isReadDisplay.classList.add('read');
     bookCard.append(isReadDisplay);
     
     const deleteButton = createDeleteButton();
@@ -83,7 +89,15 @@ function createToggleButton(){
     toggleBtn.setAttribute('type', 'toggle');
     toggleBtn.textContent = "Read";
 
-
+    toggleBtn.addEventListener('click', (event) => {
+        
+        const read = event.target.parentElement.querySelector('.read');
+        const book_id = event.target.parentElement.querySelector('.data-id');
+        const foundBook = myLibrary.find(book => book['bookId'] === book_id.dataset.id);
+        
+        foundBook.toggleRead();
+        read.textContent = foundBook.isRead;
+    });
     
     return toggleBtn;
 }
